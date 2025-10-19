@@ -125,15 +125,11 @@ fn mod_mult_inverse(n: U576, modulus: U576) -> U576 { // ✅
 }
 
 fn get_random_uint() -> U576 { // ✅
-    // Get bit length of the uint
-    let mut rng = rand::rng();
-    let bit_len = 77;
+    let digits = 77;
 
-    // Create the char_buffer
-    let mut char_buffer = Vec::with_capacity(bit_len);
-    char_buffer.resize_with(bit_len, || {(rng.random_range(0x30..0x3A) as u8) as char});
+    let char_buffer: String = (0..digits).map(|_| rand::rng().random_range('0'..='9')).collect();
 
-    U576::from_dec_str(char_buffer.into_iter().collect::<String>().as_str()).unwrap()
+    U576::from_dec_str(char_buffer.as_str()).unwrap()
 }
 
 fn main() {
